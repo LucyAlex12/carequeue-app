@@ -95,7 +95,7 @@ const MyQueueScreen = () => {
                     <Ionicons name="time-outline" size={21} color={COLORS.textSecondary} />
                 </Animated.View>
                 {pastVisits.length ? pastVisits.map((visit) => (
-                    <Animated.View key={visit._id} entering={FadeInDown.duration(350)} layout={Layout.springify()} style={styles.historyCard}>
+                    <Animated.View key={`${focusKey}-${visit._id}`} entering={FadeInDown.duration(550).springify()} layout={Layout.springify()} style={styles.historyCard}>
                         <View style={styles.historyIcon}><Ionicons name="medical-outline" size={19} color={COLORS.primary} /></View>
                         <View style={styles.historyInfo}>
                             <Text style={styles.historyDepartment}>{visit.department}</Text>
