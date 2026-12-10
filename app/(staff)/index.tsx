@@ -92,7 +92,7 @@ const FrontDeskScreen = () => {
 };
 
 function StatCard({ label, value, icon, tint }: { label: string; value: number; icon: keyof typeof Ionicons.glyphMap; tint: string }) {
-    return <View style={styles.statCard}><View style={[styles.statIcon, { backgroundColor: tint }]}><Ionicons name={icon} size={18} color={COLORS.primary} /></View><Text style={styles.statValue}>{value}</Text><Text style={styles.statLabel}>{label}</Text></View>;
+    return <Animated.View entering={FadeInDown.duration(380)} layout={Layout.springify()} style={styles.statCard}><View style={[styles.statIcon, { backgroundColor: tint }]}><Ionicons name={icon} size={18} color={COLORS.primary} /></View><Text style={styles.statValue}>{value}</Text><Text style={styles.statLabel}>{label}</Text></Animated.View>;
 }
 
 export default FrontDeskScreen;
