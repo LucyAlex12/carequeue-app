@@ -51,13 +51,13 @@ const ProfileScreen = () => {
                     <Ionicons name="person-circle-outline" size={24} color={COLORS.primary} />
                 </Animated.View>
 
-                <Animated.View entering={FadeInDown.delay(150).duration(450)} style={styles.section}>
+                <Animated.View key={`profile-details-${focusKey}`} entering={FadeInDown.delay(150).duration(550).springify()} style={styles.section}>
                     <View style={styles.sectionTitleRow}><View><Text style={styles.sectionTitle}>Personal details</Text><Text style={styles.sectionSub}>Your registered contact information</Text></View><Ionicons name="person-outline" size={20} color={COLORS.primary} /></View>
                     <InfoRow icon="mail-outline" label="Email address" value={user?.email || '—'} />
                     <InfoRow icon="call-outline" label="Phone number" value={user?.phone || '—'} />
                 </Animated.View>
 
-                <Animated.View entering={FadeInDown.delay(220).duration(450)} style={styles.section}>
+                <Animated.View key={`profile-medical-${focusKey}`} entering={FadeInDown.delay(260).duration(600).springify()} style={styles.section}>
                     <View style={styles.sectionTitleRow}><View><Text style={styles.sectionTitle}>Emergency Medical ID</Text><Text style={styles.sectionSub}>Keep this information current for your safety.</Text></View><View style={styles.medicalIcon}><Ionicons name="medical" size={17} color="#FFFFFF" /></View></View>
                     <View style={styles.medicalBanner}><Ionicons name="heart" size={16} color="#FFFFFF" /><Text style={styles.medicalBannerText}>EMERGENCY INFORMATION</Text></View>
                     <Text style={styles.fieldLabel}>Blood group</Text>
