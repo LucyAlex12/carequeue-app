@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import {
     Pressable,
+    Image,
+    ImageBackground,
     ScrollView,
     StyleSheet,
     Text,
@@ -242,6 +244,18 @@ const NearbyHospitalsHome = () => {
                     <Text style={styles.subheading}>Find care nearby and spend less time waiting.</Text>
                 </View>
 
+
+                <Animated.View entering={FadeInDown.delay(80).duration(650).springify()} style={styles.welcomeVisual}>
+                    <ImageBackground source={{ uri: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85' }} style={styles.welcomeImage} imageStyle={styles.welcomeImageRadius}>
+                        <View style={styles.welcomeShade} />
+                        <View style={styles.welcomeCopy}>
+                            <View style={styles.welcomeBadge}><Ionicons name="heart" size={11} color="#FFFFFF" /><Text style={styles.welcomeBadgeText}>CARE THAT MOVES WITH YOU</Text></View>
+                            <Text style={styles.welcomeTitle}>Better care.{"\n"}Less waiting.</Text>
+                            <Text style={styles.welcomeSubtitle}>Your next step to feeling better starts here.</Text>
+                        </View>
+                        <View style={styles.welcomeIcon}><Ionicons name="medical" size={22} color="#FFFFFF" /></View>
+                    </ImageBackground>
+                </Animated.View>
                 <WaitingRoomScene />
 
                 <View style={styles.sectionHeading}>
@@ -268,9 +282,7 @@ const NearbyHospitalsHome = () => {
                             style={({ pressed }) => [styles.hospitalCard, pressed && styles.hospitalPressed]}
                             onPress={() => router.push(`/(patient)/hospital/${hospital._id}`)}
                         >
-                            <View style={styles.hospitalIcon}>
-                                <Ionicons name="business-outline" size={21} color={COLORS.primary} />
-                            </View>
+                            <Image source={{ uri: 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=240&q=80' }} style={styles.hospitalThumb} />
                             <View style={styles.hospitalInfo}>
                                 <Text style={styles.hospitalName}>{hospital.name}</Text>
                                 <Text style={styles.hospitalLocation} numberOfLines={1}>
@@ -310,6 +322,16 @@ const styles = StyleSheet.create({
     avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#DCEFED', alignItems: 'center', justifyContent: 'center' },
     avatarText: { color: '#2563B8', fontSize: 16, fontWeight: '800' },
     greeting: { marginBottom: 18 },
+    welcomeVisual: { marginBottom: 20, borderRadius: 22, overflow: 'hidden' },
+    welcomeImage: { height: 178, justifyContent: 'flex-end', padding: 17, overflow: 'hidden' },
+    welcomeImageRadius: { borderRadius: 22 },
+    welcomeShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#092A3A88' },
+    welcomeCopy: { maxWidth: '82%' },
+    welcomeBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', backgroundColor: '#FFFFFF30', borderRadius: 99, paddingHorizontal: 9, paddingVertical: 6, marginBottom: 10 },
+    welcomeBadgeText: { color: '#FFFFFF', fontSize: 8, fontWeight: '900', letterSpacing: 0.8 },
+    welcomeTitle: { color: '#FFFFFF', fontSize: 27, lineHeight: 30, fontWeight: '900', letterSpacing: -0.7 },
+    welcomeSubtitle: { color: '#E7F2F6', fontSize: 10, marginTop: 7 },
+    welcomeIcon: { position: 'absolute', right: 15, top: 15, width: 42, height: 42, borderRadius: 14, backgroundColor: '#FFFFFF35', alignItems: 'center', justifyContent: 'center' },
     greetingLabel: { fontSize: 10, letterSpacing: 1.8, color: '#2563B8', fontWeight: '800', marginBottom: 7 },
     heading: { fontSize: 27, lineHeight: 33, color: '#173943', fontWeight: '800', letterSpacing: -0.8 },
     subheading: { color: '#6D8187', fontSize: 13, lineHeight: 19, marginTop: 5 },
