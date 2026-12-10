@@ -56,7 +56,7 @@ function WalkingPatient({
     useEffect(() => {
         travel.value = withDelay(
             delay,
-            withRepeat(withTiming(endX, { duration, easing: WALK_EASE }), -1, false),
+            withRepeat(withSequence(withTiming(endX, { duration, easing: WALK_EASE }), withTiming(startX, { duration: 0 })), -1, false),
         );
         stride.value = withRepeat(
             withSequence(
@@ -93,20 +93,33 @@ function WalkingPatient({
     return (
         <Animated.View style={[styles.walkerTrack, { width }, walkStyle]}>
             <Animated.View style={[styles.walker, bounceStyle]}>
+                <View style={styles.walkerNeck} />
                 <View style={[styles.walkerHead, { backgroundColor: tone }]}>
                     <View style={styles.walkerHair} />
+                    <View style={styles.walkerEar} />
                     <View style={styles.walkerFace}>
                         <View style={styles.walkerEyes}><View style={styles.walkerEye} /><View style={styles.walkerEye} /></View>
+                        <View style={styles.walkerNose} />
                     </View>
                 </View>
                 <View style={[styles.walkerTorso, { backgroundColor: shirt }]}>
-                    <Animated.View style={[styles.walkerArm, styles.walkerArmLeft, { backgroundColor: tone }, leftArmStyle]} />
-                    <Animated.View style={[styles.walkerArm, styles.walkerArmRight, { backgroundColor: tone }, rightArmStyle]} />
-                    {bag ? <View style={styles.walkerBag} /> : null}
+                    <View style={styles.walkerCollar} />
+                    <View style={styles.walkerJacketSeam} />
+                    <Animated.View style={[styles.walkerArm, styles.walkerArmLeft, { backgroundColor: tone }, leftArmStyle]}>
+                        <View style={styles.walkerHand} />
+                    </Animated.View>
+                    <Animated.View style={[styles.walkerArm, styles.walkerArmRight, { backgroundColor: tone }, rightArmStyle]}>
+                        <View style={styles.walkerHand} />
+                    </Animated.View>
+                    {bag ? <View style={styles.walkerBag}><View style={styles.walkerBagStrap} /></View> : null}
                 </View>
                 <View style={styles.walkerLegs}>
-                    <Animated.View style={[styles.walkerLeg, { backgroundColor: pants }, leftLegStyle]} />
-                    <Animated.View style={[styles.walkerLeg, { backgroundColor: pants }, rightLegStyle]} />
+                    <Animated.View style={[styles.walkerLeg, { backgroundColor: pants }, leftLegStyle]}>
+                        <View style={styles.walkerShoe} />
+                    </Animated.View>
+                    <Animated.View style={[styles.walkerLeg, { backgroundColor: pants }, rightLegStyle]}>
+                        <View style={styles.walkerShoe} />
+                    </Animated.View>
                 </View>
             </Animated.View>
         </Animated.View>
@@ -186,10 +199,10 @@ function WaitingRoomScene() {
                 <View style={styles.lobbyFloorLine} />
                 <View style={styles.lobbyFloorLineTwo} />
                 <View style={styles.lobbyFloorShadow} />
-                <WalkingPatient width={roomWidth} startX={-58} endX={roomWidth + 58} duration={9300} delay={0} tone="#9B654D" shirt="#2F8290" pants="#344B60" bag />
-                <WalkingPatient width={roomWidth} startX={roomWidth + 58} endX={-58} duration={11200} delay={1800} tone="#D6A07C" shirt="#D68A64" pants="#4C5365" facingLeft />
-                <WalkingPatient width={roomWidth} startX={-62} endX={roomWidth + 62} duration={12500} delay={4700} tone="#704A3A" shirt="#718F72" pants="#354C50" bag />
-                <WalkingPatient width={roomWidth} startX={roomWidth + 60} endX={-60} duration={10100} delay={6500} tone="#B77E5D" shirt="#657BA6" pants="#454B5B" facingLeft />
+                <WalkingPatient width={roomWidth} startX={-58} endX={roomWidth + 58} duration={9300} delay={0} tone="#9B654D" shirt="#397BC2" pants="#263F62" bag />
+                <WalkingPatient width={roomWidth} startX={roomWidth + 58} endX={-58} duration={11200} delay={1800} tone="#D6A07C" shirt="#75A7E2" pants="#344C70" facingLeft />
+                <WalkingPatient width={roomWidth} startX={-62} endX={roomWidth + 62} duration={12500} delay={4700} tone="#704A3A" shirt="#245D9E" pants="#263D5B" bag />
+                <WalkingPatient width={roomWidth} startX={roomWidth + 60} endX={-60} duration={10100} delay={6500} tone="#B77E5D" shirt="#A6C9F1" pants="#3C5272" facingLeft />
             </View>
 
             <View style={styles.sceneCaption}>
@@ -292,71 +305,79 @@ const styles = StyleSheet.create({
     content: { padding: SPACING.md, paddingBottom: 34 },
     topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 },
     brand: { flexDirection: 'row', alignItems: 'center', gap: 9 },
-    brandIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: '#168A83', alignItems: 'center', justifyContent: 'center' },
+    brandIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: '#2563B8', alignItems: 'center', justifyContent: 'center' },
     brandName: { fontSize: 18, fontWeight: '800', color: '#163B46', letterSpacing: -0.5 },
     avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#DCEFED', alignItems: 'center', justifyContent: 'center' },
-    avatarText: { color: '#168A83', fontSize: 16, fontWeight: '800' },
+    avatarText: { color: '#2563B8', fontSize: 16, fontWeight: '800' },
     greeting: { marginBottom: 18 },
-    greetingLabel: { fontSize: 10, letterSpacing: 1.8, color: '#168A83', fontWeight: '800', marginBottom: 7 },
+    greetingLabel: { fontSize: 10, letterSpacing: 1.8, color: '#2563B8', fontWeight: '800', marginBottom: 7 },
     heading: { fontSize: 27, lineHeight: 33, color: '#173943', fontWeight: '800', letterSpacing: -0.8 },
     subheading: { color: '#6D8187', fontSize: 13, lineHeight: 19, marginTop: 5 },
-    lobbyWindow: { position: 'absolute', top: 51, left: 14, right: 14, height: 111, backgroundColor: '#C9E5E4', borderRadius: 13, borderWidth: 5, borderColor: '#FFFFFF', overflow: 'hidden' },
+    lobbyWindow: { position: 'absolute', top: 51, left: 14, right: 14, height: 111, backgroundColor: '#CFE4FA', borderRadius: 13, borderWidth: 5, borderColor: '#FFFFFF', overflow: 'hidden' },
     lobbyWindowPane: { position: 'absolute', top: 0, bottom: 0, left: '55%', width: 4, backgroundColor: '#FFFFFF' },
     lobbyWindowSill: { position: 'absolute', bottom: 7, left: 0, right: 0, height: 4, backgroundColor: '#FFFFFF' },
-    lobbyCloudOne: { position: 'absolute', top: 18, left: '19%', width: 39, height: 13, borderRadius: 20, backgroundColor: '#EAF7F4' },
-    lobbyCloudTwo: { position: 'absolute', top: 38, left: '63%', width: 28, height: 9, borderRadius: 20, backgroundColor: '#EAF7F4' },
+    lobbyCloudOne: { position: 'absolute', top: 18, left: '19%', width: 39, height: 13, borderRadius: 20, backgroundColor: '#F0F7FF' },
+    lobbyCloudTwo: { position: 'absolute', top: 38, left: '63%', width: 28, height: 9, borderRadius: 20, backgroundColor: '#F0F7FF' },
     lobbyPlant: { position: 'absolute', left: 13, bottom: 10, width: 28, height: 39 },
-    lobbyLeafA: { position: 'absolute', left: 1, top: 0, width: 15, height: 25, borderRadius: 15, backgroundColor: '#4D9C79', transform: [{ rotate: '-28deg' }] },
-    lobbyLeafB: { position: 'absolute', right: 0, top: 2, width: 15, height: 24, borderRadius: 15, backgroundColor: '#6BB58D', transform: [{ rotate: '28deg' }] },
+    lobbyLeafA: { position: 'absolute', left: 1, top: 0, width: 15, height: 25, borderRadius: 15, backgroundColor: '#4C8ACB', transform: [{ rotate: '-28deg' }] },
+    lobbyLeafB: { position: 'absolute', right: 0, top: 2, width: 15, height: 24, borderRadius: 15, backgroundColor: '#78AEE8', transform: [{ rotate: '28deg' }] },
     lobbyPlantPot: { position: 'absolute', bottom: 0, left: 7, width: 17, height: 15, backgroundColor: '#C47E61', borderBottomLeftRadius: 5, borderBottomRightRadius: 5 },
     lobbyReception: { position: 'absolute', right: 13, top: 117, width: 111, height: 105, alignItems: 'center', zIndex: 2 },
-    lobbyReceptionSign: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#168A83', borderRadius: 5, paddingHorizontal: 7, paddingVertical: 4, zIndex: 3 },
+    lobbyReceptionSign: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#2563B8', borderRadius: 5, paddingHorizontal: 7, paddingVertical: 4, zIndex: 3 },
     lobbyReceptionist: { position: 'absolute', top: 13, right: 39, alignItems: 'center', zIndex: 1 },
     lobbyDeskTop: { position: 'absolute', bottom: 37, left: 0, right: 0, height: 8, backgroundColor: '#FFFFFF', borderRadius: 4, zIndex: 2 },
-    lobbyDeskFront: { position: 'absolute', bottom: 0, left: 5, right: 5, height: 40, backgroundColor: '#A4C9C2', borderBottomLeftRadius: 8, borderBottomRightRadius: 8 },
-    lobbyDeskScreen: { position: 'absolute', right: 14, bottom: 43, width: 17, height: 13, borderRadius: 2, backgroundColor: '#294E5A', zIndex: 3, padding: 3 },
-    lobbyDeskScreenLine: { height: 2, backgroundColor: '#A9D8D1', marginTop: 2 },
+    lobbyDeskFront: { position: 'absolute', bottom: 0, left: 5, right: 5, height: 40, backgroundColor: '#A9C8EA', borderBottomLeftRadius: 8, borderBottomRightRadius: 8 },
+    lobbyDeskScreen: { position: 'absolute', right: 14, bottom: 43, width: 17, height: 13, borderRadius: 2, backgroundColor: '#244B76', zIndex: 3, padding: 3 },
+    lobbyDeskScreenLine: { height: 2, backgroundColor: '#BFD9F5', marginTop: 2 },
     lobbyWalkway: { position: 'absolute', left: 0, right: 0, top: 137, bottom: 37, overflow: 'hidden', zIndex: 4 },
-    lobbyFloorLine: { position: 'absolute', bottom: 13, left: 0, right: 0, height: 2, backgroundColor: '#B5D5D0' },
-    lobbyFloorLineTwo: { position: 'absolute', bottom: 5, left: '20%', right: '20%', height: 1, backgroundColor: '#C7E0DC' },
-    lobbyFloorShadow: { position: 'absolute', bottom: 10, left: 0, right: 0, height: 20, backgroundColor: '#D3E8E3', opacity: 0.65 },
-    walkerTrack: { position: 'absolute', left: 0, bottom: 7, height: 91, overflow: 'visible' },
-    walker: { position: 'absolute', left: 0, bottom: 0, width: 42, height: 88, alignItems: 'center' },
-    walkerHead: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, borderColor: '#FFFFFF', overflow: 'hidden', zIndex: 2 },
-    walkerHair: { position: 'absolute', top: 0, left: 0, right: 0, height: 7, backgroundColor: '#382D2A', borderTopLeftRadius: 11, borderTopRightRadius: 11 },
-    walkerFace: { position: 'absolute', top: 10, left: 5, right: 5 },
+    lobbyFloorLine: { position: 'absolute', bottom: 13, left: 0, right: 0, height: 2, backgroundColor: '#B7D1EF' },
+    lobbyFloorLineTwo: { position: 'absolute', bottom: 5, left: '20%', right: '20%', height: 1, backgroundColor: '#D2E3F7' },
+    lobbyFloorShadow: { position: 'absolute', bottom: 10, left: 0, right: 0, height: 20, backgroundColor: '#DCEBFA', opacity: 0.65 },
+    walkerTrack: { position: 'absolute', left: 0, bottom: 2, height: 105, overflow: 'visible' },
+    walker: { position: 'absolute', left: 0, bottom: 0, width: 46, height: 101, alignItems: 'center' },
+    walkerHead: { position: 'absolute', top: 0, width: 23, height: 25, borderRadius: 12, borderWidth: 0.8, borderColor: '#FFFFFFA8', overflow: 'hidden', zIndex: 3 },
+    walkerHair: { position: 'absolute', top: 0, left: 0, right: 0, height: 8, backgroundColor: '#302B2B', borderTopLeftRadius: 12, borderTopRightRadius: 12 },
+    walkerEar: { position: 'absolute', right: 0, top: 12, width: 4, height: 6, borderRadius: 3, backgroundColor: '#B77E5D' },
+    walkerFace: { position: 'absolute', top: 11, left: 5, right: 5 },
     walkerEyes: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 2 },
     walkerEye: { width: 2, height: 2, borderRadius: 1, backgroundColor: '#332A28' },
-    walkerTorso: { position: 'absolute', top: 21, width: 29, height: 36, borderTopLeftRadius: 10, borderTopRightRadius: 10, alignItems: 'center', zIndex: 1 },
-    walkerArm: { position: 'absolute', top: 4, width: 8, height: 27, borderRadius: 5 },
-    walkerArmLeft: { left: -5, transformOrigin: 'top' },
-    walkerArmRight: { right: -5, transformOrigin: 'top' },
-    walkerBag: { position: 'absolute', right: -8, top: 8, width: 9, height: 18, borderRadius: 3, backgroundColor: '#B58A55', borderWidth: 1, borderColor: '#8D704B' },
-    walkerLegs: { position: 'absolute', top: 54, width: 23, height: 31, flexDirection: 'row', justifyContent: 'space-between' },
-    walkerLeg: { width: 9, height: 29, borderRadius: 5, transformOrigin: 'top' },
-    scene: { alignSelf: 'center', height: 282, borderRadius: 24, backgroundColor: '#E5F2F0', overflow: 'hidden', borderWidth: 1, borderColor: '#D4E8E4', marginBottom: 27 },
+    walkerNose: { width: 3, height: 4, marginLeft: 9, marginTop: 1, borderRightWidth: 1, borderColor: '#8E5E4B' },
+    walkerNeck: { position: 'absolute', top: 21, width: 8, height: 9, backgroundColor: '#B77E5D', zIndex: 2 },
+    walkerTorso: { position: 'absolute', top: 27, width: 34, height: 37, borderTopLeftRadius: 11, borderTopRightRadius: 11, borderBottomLeftRadius: 5, borderBottomRightRadius: 5, alignItems: 'center', zIndex: 2, borderWidth: 0.6, borderColor: '#FFFFFF50' },
+    walkerCollar: { position: 'absolute', top: 0, width: 13, height: 10, backgroundColor: '#DCEBFA', borderBottomLeftRadius: 7, borderBottomRightRadius: 7 },
+    walkerJacketSeam: { position: 'absolute', top: 9, width: 1, height: 25, backgroundColor: '#FFFFFF75' },
+    walkerArm: { position: 'absolute', top: 4, width: 9, height: 30, borderRadius: 6, zIndex: 1 },
+    walkerArmLeft: { left: -7, transformOrigin: 'top' },
+    walkerArmRight: { right: -7, transformOrigin: 'top' },
+    walkerHand: { position: 'absolute', bottom: -4, left: 1, width: 7, height: 8, borderRadius: 4, backgroundColor: '#B77E5D' },
+    walkerBag: { position: 'absolute', right: -11, top: 9, width: 11, height: 19, borderRadius: 4, backgroundColor: '#244B76', borderWidth: 1, borderColor: '#17395D', zIndex: 3 },
+    walkerBagStrap: { position: 'absolute', left: -3, top: -7, width: 3, height: 20, backgroundColor: '#17395D', transform: [{ rotate: '-17deg' }] },
+    walkerLegs: { position: 'absolute', top: 61, width: 25, height: 38, flexDirection: 'row', justifyContent: 'space-between', zIndex: 1 },
+    walkerLeg: { width: 10, height: 34, borderRadius: 5, transformOrigin: 'top' },
+    walkerShoe: { position: 'absolute', bottom: -2, left: -2, width: 14, height: 7, borderRadius: 5, backgroundColor: '#26384E' },
+    scene: { alignSelf: 'center', height: 282, borderRadius: 24, backgroundColor: '#EAF3FF', overflow: 'hidden', borderWidth: 1, borderColor: '#D3E4F8', marginBottom: 27 },
     sceneHeader: { height: 39, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     sceneHeaderLeft: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-    liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#168A83' },
-    sceneEyebrow: { color: '#47716D', fontSize: 9, letterSpacing: 1.5, fontWeight: '800' },
+    liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#2563B8' },
+    sceneEyebrow: { color: '#456A94', fontSize: 9, letterSpacing: 1.5, fontWeight: '800' },
     livePill: { backgroundColor: '#FFFFFFA8', paddingHorizontal: 9, paddingVertical: 5, borderRadius: 99 },
-    liveText: { color: '#168A83', fontSize: 8, letterSpacing: 0.8, fontWeight: '800' },
+    liveText: { color: '#2563B8', fontSize: 8, letterSpacing: 0.8, fontWeight: '800' },
     window: { position: 'absolute', top: 51, left: 14, right: 14, height: 112, backgroundColor: '#C6E4E2', borderRadius: 12, borderWidth: 5, borderColor: '#FFFFFF', overflow: 'hidden' },
     windowCrossbar: { position: 'absolute', top: 0, bottom: 0, left: '57%', width: 4, backgroundColor: '#FFFFFF' },
     windowSill: { position: 'absolute', bottom: 8, left: 0, right: 0, height: 4, backgroundColor: '#FFFFFF' },
     plant: { position: 'absolute', left: 14, bottom: 12, width: 29, height: 38 },
-    plantLeafOne: { position: 'absolute', top: 0, left: 3, width: 15, height: 24, borderRadius: 15, backgroundColor: '#4D9C79', transform: [{ rotate: '-28deg' }] },
-    plantLeafTwo: { position: 'absolute', top: 2, right: 0, width: 15, height: 24, borderRadius: 15, backgroundColor: '#6BB58D', transform: [{ rotate: '28deg' }] },
+    plantLeafOne: { position: 'absolute', top: 0, left: 3, width: 15, height: 24, borderRadius: 15, backgroundColor: '#4C8ACB', transform: [{ rotate: '-28deg' }] },
+    plantLeafTwo: { position: 'absolute', top: 2, right: 0, width: 15, height: 24, borderRadius: 15, backgroundColor: '#78AEE8', transform: [{ rotate: '28deg' }] },
     plantPot: { position: 'absolute', bottom: 0, left: 7, width: 17, height: 15, backgroundColor: '#C47E61', borderBottomLeftRadius: 5, borderBottomRightRadius: 5 },
     wallClock: { position: 'absolute', right: 16, top: 12, width: 34, height: 34, borderRadius: 17, borderWidth: 3, borderColor: '#FFFFFF', backgroundColor: '#F8FCFB', alignItems: 'center', justifyContent: 'center' },
     clockHand: { position: 'absolute', height: 10, width: 2, backgroundColor: '#517B78', top: 5 },
     clockHandShort: { position: 'absolute', width: 8, height: 2, backgroundColor: '#517B78', right: 7, top: 15, transform: [{ rotate: '20deg' }] },
     reception: { position: 'absolute', right: 12, bottom: 0, width: 102, height: 87, alignItems: 'center' },
-    receptionSign: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#168A83', borderRadius: 5, paddingHorizontal: 7, paddingVertical: 4, zIndex: 2 },
+    receptionSign: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#2563B8', borderRadius: 5, paddingHorizontal: 7, paddingVertical: 4, zIndex: 2 },
     receptionSignText: { color: '#FFFFFF', fontSize: 7, letterSpacing: 0.6, fontWeight: '800' },
     receptionDesk: { position: 'absolute', bottom: 0, width: 102, height: 48 },
     receptionTop: { height: 8, backgroundColor: '#FFFFFF', borderRadius: 4 },
-    receptionFront: { flex: 1, marginHorizontal: 4, backgroundColor: '#A4C9C2', borderBottomLeftRadius: 7, borderBottomRightRadius: 7 },
+    receptionFront: { flex: 1, marginHorizontal: 4, backgroundColor: '#A9C8EA', borderBottomLeftRadius: 7, borderBottomRightRadius: 7 },
     receptionist: { position: 'absolute', bottom: 35, right: 27, alignItems: 'center' },
     receptionistHead: { width: 20, height: 20, borderRadius: 10, backgroundColor: '#98694F', borderWidth: 3, borderColor: '#4C3934' },
     receptionistBody: { width: 29, height: 24, backgroundColor: '#FFFFFF', borderTopLeftRadius: 9, borderTopRightRadius: 9 },
@@ -380,14 +401,14 @@ const styles = StyleSheet.create({
     floorLine: { position: 'absolute', left: 25, top: 5, width: 62, height: 1, backgroundColor: '#A9CDC6' },
     floorLineSecond: { position: 'absolute', right: 25, top: 5, width: 62, height: 1, backgroundColor: '#A9CDC6' },
     sceneCaption: { position: 'absolute', bottom: 10, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 },
-    sceneCaptionText: { fontSize: 10, color: '#52716E', fontWeight: '600' },
+    sceneCaptionText: { fontSize: 10, color: '#527092', fontWeight: '600' },
     sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 13 },
     sectionTitle: { fontSize: 19, color: '#173943', fontWeight: '800', letterSpacing: -0.4 },
     sectionSubtitle: { color: '#819197', fontSize: 11, marginTop: 3 },
-    nearbyTag: { flexDirection: 'row', gap: 4, alignItems: 'center', backgroundColor: '#E5F2F0', paddingHorizontal: 9, paddingVertical: 6, borderRadius: 99 },
+    nearbyTag: { flexDirection: 'row', gap: 4, alignItems: 'center', backgroundColor: '#EAF3FF', paddingHorizontal: 9, paddingVertical: 6, borderRadius: 99 },
     nearbyTagText: { fontSize: 10, color: COLORS.primary, fontWeight: '700' },
     emptyState: { backgroundColor: '#FFFFFF', borderRadius: 18, padding: 20, borderWidth: 1, borderColor: '#E4ECEB', alignItems: 'center' },
-    emptyIcon: { width: 47, height: 47, borderRadius: 15, backgroundColor: '#E5F2F0', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+    emptyIcon: { width: 47, height: 47, borderRadius: 15, backgroundColor: '#EAF3FF', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
     emptyTitle: { color: '#24454C', fontSize: 14, fontWeight: '800', marginBottom: 5 },
     emptyText: { color: '#849398', fontSize: 11, lineHeight: 17, textAlign: 'center', maxWidth: 240 },
     hospitalPressed: { transform: [{ scale: 0.985 }], opacity: 0.86 },
