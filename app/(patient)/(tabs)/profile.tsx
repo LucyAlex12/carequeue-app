@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useFocusEffect } from 'expo-router';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -25,10 +25,10 @@ const ProfileScreen = () => {
         await updateMedicalId({ bloodGroup: bloodGroup.trim(), allergies: allergies.trim(), emergencyContact: emergencyContact.trim() });
     };
 
-    const confirmSignOut = () => Alert.alert('Sign out of CareQueue?', 'You can sign back in whenever you need care.', [
-        { text: 'Stay signed in', style: 'cancel' },
-        { text: 'Sign out', style: 'destructive', onPress: () => { void signOut(); } },
-    ]);
+    const confirmSignOut = async () => {
+        await signOut();
+        router.replace('/(auth)/welcome');
+    };
 
     const initial = (user?.fullName || 'P').charAt(0).toUpperCase();
 
