@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
-import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { Easing, FadeInDown, FadeInUp, Layout, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
@@ -41,11 +41,13 @@ const MyQueueScreen = () => {
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}
                 refreshControl={<RefreshControl refreshing={isLoading} onRefresh={() => void refresh()} tintColor={COLORS.primary} />}>
-                <View style={styles.header}>
-                    <Text style={styles.eyebrow}>YOUR VISITS</Text>
-                    <Text style={styles.title}>My queue</Text>
-                    <Text style={styles.subtitle}>Your place in line, without the guesswork.</Text>
-                </View>
+                <Animated.View entering={FadeInDown.duration(550).springify()} style={styles.queueBanner}>
+                    <ImageBackground source={{ uri: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=85' }} style={styles.queueBannerImage} imageStyle={styles.queueBannerRadius}>
+                        <View style={styles.queueBannerShade} />
+                        <Text style={styles.queueBannerEyebrow}>CAREQUEUE</Text>
+                        <Text style={styles.queueBannerTitle}>Your care, in progress.</Text>
+                    </ImageBackground>
+                </Animated.View>
 
                 {activePass ? (
                     <Animated.View entering={FadeInDown.duration(480).springify()} layout={Layout.springify()} key={`queue-pass-${focusKey}`} style={styles.passCard}>
@@ -116,10 +118,10 @@ export default MyQueueScreen;
 const styles = StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: COLORS.background },
     content: { padding: SPACING.md, paddingBottom: 36 },
-    header: { marginBottom: 22 },
-    eyebrow: { color: COLORS.primary, fontSize: 10, fontWeight: '800', letterSpacing: 1.7, marginBottom: 7 },
-    title: { color: COLORS.textPrimary, fontSize: 29, fontWeight: '800', letterSpacing: -0.8 },
-    subtitle: { color: COLORS.textSecondary, fontSize: 13, marginTop: 5 },
+    queueBanner: { borderRadius: 20, overflow: 'hidden', marginBottom: 19 },\n    queueBannerImage: { height: 126, justifyContent: 'flex-end', padding: 16 },\n    queueBannerRadius: { borderRadius: 20 },\n    queueBannerShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#092A3A88' },\n    queueBannerEyebrow: { color: '#C8E9E8', fontSize: 8, fontWeight: '900', letterSpacing: 1.5, marginBottom: 6 },\n    queueBannerTitle: { color: '#FFFFFF', fontSize: 21, fontWeight: '900' },
+
+
+
     passCard: { backgroundColor: '#163E4B', borderRadius: 24, padding: 20, overflow: 'hidden' },
     passTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 },
     liveLabel: { flexDirection: 'row', alignItems: 'center', gap: 8 },
