@@ -93,7 +93,7 @@ function WalkingPatient({
     return (
         <Animated.View style={[styles.walkerTrack, { width }, walkStyle]}>
             <Animated.View style={[styles.walker, bounceStyle]}>
-                <View style={styles.walkerNeck} />
+                <View style={[styles.walkerNeck, { backgroundColor: tone }]} />
                 <View style={[styles.walkerHead, { backgroundColor: tone }]}>
                     <View style={styles.walkerHair} />
                     <View style={styles.walkerEar} />
@@ -106,7 +106,7 @@ function WalkingPatient({
                     <View style={styles.walkerCollar} />
                     <View style={styles.walkerJacketSeam} />
                     <Animated.View style={[styles.walkerArm, styles.walkerArmLeft, { backgroundColor: tone }, leftArmStyle]}>
-                        <View style={styles.walkerHand} />
+                        <View style={[styles.walkerHand, { backgroundColor: tone }]} />
                     </Animated.View>
                     <Animated.View style={[styles.walkerArm, styles.walkerArmRight, { backgroundColor: tone }, rightArmStyle]}>
                         <View style={styles.walkerHand} />
