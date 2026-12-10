@@ -3,6 +3,7 @@ import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleS
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown, Layout } from 'react-native-reanimated';
+import { useFocusEffect } from 'expo-router';
 import { COLORS, SPACING } from '@/constants/theme';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useQueueStore } from '@/store/useQueueStore';
@@ -10,6 +11,8 @@ import { useHospitalStore } from '@/store/useHospitalStore';
 import type { QueueUrgency } from '@/types';
 
 const FrontDeskScreen = () => {
+    const [focusKey, setFocusKey] = useState(0);
+    useFocusEffect(useCallback(() => { setFocusKey((value) => value + 1); }, []));
     const { user } = useAuthStore();
     const hospitalId = typeof user?.hospitalId === 'string' ? user.hospitalId : user?.hospitalId?._id || '';
     const hospitalName = typeof user?.hospitalId === 'object' && user.hospitalId ? user.hospitalId.name : 'Your hospital';
@@ -42,23 +45,23 @@ const FrontDeskScreen = () => {
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={isLoading} onRefresh={() => void refresh()} tintColor={COLORS.primary} />} showsVerticalScrollIndicator={false}>
-                <Animated.View entering={FadeInDown.duration(400)} style={styles.header}>
+                <Animated.View key={`staff-header-${focusKey}`} entering={FadeInDown.duration(650).springify()} style={styles.header}>
                     <View><Text style={styles.eyebrow}>FRONT DESK</Text><Text style={styles.title}>Live queue</Text><Text style={styles.hospital}>{hospitalName}</Text></View>
                     <View style={styles.livePill}><View style={styles.liveDot} /><Text style={styles.liveText}>LIVE</Text></View>
                 </Animated.View>
 
-                <View style={styles.statsGrid}>
+                <Animated.View key={`staff-stats-${focusKey}`} entering={FadeInDown.delay(100).duration(650).springify()} layout={Layout.springify()} style={styles.statsGrid}>
                     <StatCard label="Waiting" value={staffStats.waitingCount} icon="people-outline" tint="#E8F5FD" />
                     <StatCard label="In consultation" value={staffStats.inProgressCount} icon="person-outline" tint="#FFF4D9" />
                     <StatCard label="Served today" value={staffStats.servedToday} icon="checkmark-done-outline" tint="#E6F7EF" />
-                </View>
+                </Animated.View>
 
                 <View style={styles.actionRow}>
                     <Pressable onPress={() => { setDepartment(selectedHospital?.departments?.[0] || ''); setShowWalkIn(true); }} style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}><Ionicons name="person-add-outline" size={17} color="#FFFFFF" /><Text style={styles.addButtonText}>Add walk-in</Text></Pressable>
                     <Pressable onPress={() => void refresh()} style={styles.refreshButton}><Ionicons name="refresh" size={18} color={COLORS.primary} /><Text style={styles.refreshText}>Refresh</Text></Pressable>
                 </View>
 
-                {inProgress && <Animated.View entering={FadeInDown.duration(350)} style={styles.currentCard}>
+                {inProgress && <Animated.View key={`staff-current-${focusKey}-${inProgress._id}`} entering={FadeInDown.duration(550).springify()} layout={Layout.springify()} style={styles.currentCard}>
                     <View style={styles.currentTop}><Text style={styles.currentLabel}>NOW IN CONSULTATION</Text><View style={styles.inProgressPill}><Text style={styles.inProgressText}>In progress</Text></View></View>
                     <Text style={styles.currentTicket}>{inProgress.ticketNumber}</Text>
                     <Text style={styles.currentName}>{inProgress.patientName}</Text>
@@ -68,7 +71,7 @@ const FrontDeskScreen = () => {
 
                 <View style={styles.queueHeader}><View><Text style={styles.sectionTitle}>Waiting list</Text><Text style={styles.sectionSub}>{waiting.length} patients waiting for their turn</Text></View><Ionicons name="list-outline" size={21} color={COLORS.primary} /></View>
                 {waiting.length ? waiting.map((entry, index) => (
-                    <Animated.View key={entry._id} entering={FadeInDown.delay(Math.min(index * 45, 240)).duration(320)} layout={Layout.springify()} style={styles.patientCard}>
+                    <Animated.View key={`${focusKey}-${entry._id}`} entering={FadeInDown.delay(Math.min(index * 90, 420)).duration(550).springify()} layout={Layout.springify()} style={styles.patientCard}>
                         <View style={styles.position}><Text style={styles.positionText}>{index + 1}</Text></View>
                         <View style={styles.patientInfo}><Text style={styles.patientName}>{entry.patientName}</Text><Text style={styles.patientMeta}>{entry.ticketNumber} · {entry.department}</Text>{entry.urgency === 'urgent' && <View style={styles.urgentTag}><Ionicons name="alert-circle" size={11} color="#B83B55" /><Text style={styles.urgentText}>Urgent</Text></View>}</View>
                         <Pressable onPress={() => void callNextPatient(entry._id, hospitalId)} style={({ pressed }) => [styles.callButton, pressed && styles.pressed]}><Text style={styles.callText}>Call next</Text><Ionicons name="arrow-forward" size={13} color="#FFFFFF" /></Pressable>
