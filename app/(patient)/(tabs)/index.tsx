@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import Animated, {
     Easing,
     useAnimatedStyle,
@@ -17,9 +18,10 @@ import Animated, {
     withSequence,
     withTiming,
 } from 'react-native-reanimated';
-import { COLORS, RADIUS, SPACING } from '@/constants/theme';
+import { COLORS, SPACING } from '@/constants/theme';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useHospitalStore } from '@/store/useHospitalStore';
+import type { HospitalWithWait } from '@/types';
 
 const LOOP = { duration: 1900, easing: Easing.inOut(Easing.sin) };
 
@@ -189,15 +191,10 @@ function WaitingRoomScene() {
 
 const NearbyHospitalsHome = () => {
     const { user, signOut } = useAuthStore();
-    const hospitalStore = useHospitalStore() as any;
-    const hospitals = hospitalStore.hospitals ?? [];
-    const isLoading = hospitalStore.isLoading ?? false;
-    const fetchHospitals = hospitalStore.fetchHospitals;
+    const { hospitals, isLoading, fetchHospitals } = useHospitalStore();
 
     useEffect(() => {
-        if (typeof fetchHospitals === 'function') {
-            fetchHospitals();
-        }
+        void fetchHospitals();
     }, [fetchHospitals]);
 
     return (
@@ -241,24 +238,19 @@ const NearbyHospitalsHome = () => {
                         <Text style={styles.emptyText}>Checking available facilities around you.</Text>
                     </View>
                 ) : hospitals.length > 0 ? (
-                    hospitals.map((hospital: any, index: number) => (
+                    hospitals.map((hospital: HospitalWithWait) => (
                         <Pressable
-                            key={hospital.id ?? index}
+                            key={hospital._id}
                             style={styles.hospitalCard}
-                            onPress={() => {
-                                if (hospital.id) {
-                                    const { router } = require('expo-router');
-                                    router.push(`/(patient)/hospital/${hospital.id}`);
-                                }
-                            }}
+                            onPress={() => router.push(`/(patient)/hospital/${hospital._id}`)}
                         >
                             <View style={styles.hospitalIcon}>
                                 <Ionicons name="business-outline" size={21} color={COLORS.primary} />
                             </View>
                             <View style={styles.hospitalInfo}>
-                                <Text style={styles.hospitalName}>{hospital.name ?? 'Hospital'}</Text>
+                                <Text style={styles.hospitalName}>{hospital.name}</Text>
                                 <Text style={styles.hospitalLocation} numberOfLines={1}>
-                                    {hospital.address ?? hospital.location ?? 'Location available on selection'}
+                                    {hospital.address || 'Hospital details available on selection'}
                                 </Text>
                             </View>
                             <Ionicons name="chevron-forward" size={18} color={COLORS.textSecondary} />
