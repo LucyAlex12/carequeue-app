@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useFocusEffect } from 'expo-router';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -30,10 +30,10 @@ const HospitalSettingsScreen = () => {
         await updateHospitalSettings(hospitalId, { isAcceptingPatients: accepting, avgConsultationMins: consultationMins });
     };
 
-    const signOutConfirm = () => Alert.alert('Sign out?', 'You will leave the hospital front desk.', [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Sign out', style: 'destructive', onPress: () => { void signOut(); } },
-    ]);
+    const signOutConfirm = async () => {
+        await signOut();
+        router.replace('/(auth)/welcome');
+    };
 
     if (!hospitalId) return <SafeAreaView style={styles.safeArea}><View style={styles.center}><Ionicons name="business-outline" size={32} color={COLORS.primary} /><Text style={styles.title}>No hospital assigned</Text></View></SafeAreaView>;
     if (isLoading && !selectedHospital) return <SafeAreaView style={styles.safeArea}><View style={styles.center}><ActivityIndicator color={COLORS.primary} /><Text style={styles.muted}>Loading hospital settings…</Text></View></SafeAreaView>;
