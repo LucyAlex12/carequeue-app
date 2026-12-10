@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -35,10 +35,12 @@ const ProfileScreen = () => {
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-                <Animated.View entering={FadeInDown.duration(420)} key={`profile-header-${focusKey}`} style={styles.header}>
-                    <Text style={styles.eyebrow}>YOUR ACCOUNT</Text>
-                    <Text style={styles.title}>Profile</Text>
-                    <Text style={styles.subtitle}>Your details and emergency information.</Text>
+                <Animated.View entering={FadeInDown.duration(520).springify()} key={`profile-header-${focusKey}`} style={styles.profileBanner}>
+                    <ImageBackground source={{ uri: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85' }} style={styles.profileBannerImage} imageStyle={styles.profileBannerRadius}>
+                        <View style={styles.profileBannerShade} />
+                        <Text style={styles.profileBannerTitle}>Your health profile</Text>
+                        <Text style={styles.profileBannerSub}>Your details, all in one place.</Text>
+                    </ImageBackground>
                 </Animated.View>
 
                 <Animated.View entering={FadeInDown.delay(80).duration(450)} key={`profile-identity-${focusKey}`} style={styles.identityCard}>
@@ -90,10 +92,10 @@ export default ProfileScreen;
 const styles = StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: COLORS.background },
     content: { padding: SPACING.md, paddingBottom: 35 },
-    header: { marginBottom: 20 },
-    eyebrow: { color: COLORS.primary, fontSize: 10, fontWeight: '800', letterSpacing: 1.7, marginBottom: 7 },
-    title: { color: COLORS.textPrimary, fontSize: 29, fontWeight: '800', letterSpacing: -0.8 },
-    subtitle: { color: COLORS.textSecondary, fontSize: 13, marginTop: 5 },
+    profileBanner: { borderRadius: 20, overflow: 'hidden', marginBottom: 17 },\n    profileBannerImage: { height: 130, justifyContent: 'flex-end', padding: 16 },\n    profileBannerRadius: { borderRadius: 20 },\n    profileBannerShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#092A3A88' },\n    profileBannerTitle: { color: '#FFFFFF', fontSize: 21, fontWeight: '900' },\n    profileBannerSub: { color: '#E7F2F6', fontSize: 10, marginTop: 5 },
+
+
+
     identityCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.surface, padding: 17, borderRadius: 19, borderWidth: 1, borderColor: COLORS.border, marginBottom: 15 },
     avatar: { width: 54, height: 54, borderRadius: 18, backgroundColor: COLORS.primaryTint, alignItems: 'center', justifyContent: 'center', marginRight: 13 },
     avatarText: { color: COLORS.primary, fontSize: 24, fontWeight: '900' },
