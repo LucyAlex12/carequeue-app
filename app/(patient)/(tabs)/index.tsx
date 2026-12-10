@@ -129,7 +129,7 @@ function WaitingRoomScene() {
     }));
 
     return (
-        <View style={[styles.scene, { width: roomWidth }]}>
+        <View accessibilityLabel="Animated hospital waiting room with patients and reception desk" style={[styles.scene, { width: roomWidth }]}>
             <View style={styles.sceneHeader}>
                 <View style={styles.sceneHeaderLeft}>
                     <View style={styles.liveDot} />
