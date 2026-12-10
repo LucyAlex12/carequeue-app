@@ -231,7 +231,7 @@ const NearbyHospitalsHome = () => {
                         </View>
                         <Text style={styles.brandName}>CareQueue</Text>
                     </View>
-                    <Pressable onPress={signOut} accessibilityRole="button" accessibilityLabel="Sign out" style={styles.avatar}>
+                    <Pressable onPress={() => { void (async () => { await signOut(); router.replace('/(auth)/welcome'); })(); }} accessibilityRole="button" accessibilityLabel="Sign out" style={styles.avatar}>
                         <Text style={styles.avatarText}>{(user?.fullName || 'P').charAt(0).toUpperCase()}</Text>
                     </Pressable>
                 </View>
