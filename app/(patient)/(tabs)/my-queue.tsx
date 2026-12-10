@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, FadeInDown, FadeInUp, Layout, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { COLORS, RADIUS, SPACING } from '@/constants/theme';
 import { useQueueStore } from '@/store/useQueueStore';
 
@@ -45,7 +45,7 @@ const MyQueueScreen = () => {
                 </View>
 
                 {activePass ? (
-                    <View style={styles.passCard}>
+                    <Animated.View entering={FadeInDown.duration(480).springify()} layout={Layout.springify()} style={styles.passCard}>
                         <View style={styles.passTop}>
                             <View style={styles.liveLabel}><LiveIndicator /><Text style={styles.liveText}>LIVE QUEUE PASS</Text></View>
                             <View style={[styles.statusPill, activePass.status === 'in_progress' && styles.calledPill]}>
@@ -77,22 +77,22 @@ const MyQueueScreen = () => {
                                 <Text style={styles.cancelText}>{isSubmitting ? 'Cancelling…' : 'Cancel queue booking'}</Text>
                             </Pressable>
                         )}
-                    </View>
+                    </Animated.View>
                 ) : (
-                    <View style={styles.emptyCard}>
+                    <Animated.View entering={FadeInUp.duration(420)} style={styles.emptyCard}>
                         <View style={styles.emptyIcon}><Ionicons name="ticket-outline" size={30} color={COLORS.primary} /></View>
                         <Text style={styles.emptyTitle}>No active queue pass</Text>
                         <Text style={styles.emptyText}>When you join a hospital queue, your ticket and live waiting time will appear here.</Text>
                         <Pressable onPress={() => fetchMyActivePass()} style={styles.refreshButton}><Ionicons name="refresh" size={16} color="#FFFFFF" /><Text style={styles.refreshText}>Check again</Text></Pressable>
-                    </View>
+                    </Animated.View>
                 )}
 
-                <View style={styles.historyHeader}>
+                <Animated.View entering={FadeInDown.delay(120).duration(420)} style={styles.historyHeader}>
                     <View><Text style={styles.sectionTitle}>Recent visits</Text><Text style={styles.sectionSub}>Your previous queue bookings</Text></View>
                     <Ionicons name="time-outline" size={21} color={COLORS.textSecondary} />
-                </View>
+                </Animated.View>
                 {pastVisits.length ? pastVisits.map((visit) => (
-                    <View key={visit._id} style={styles.historyCard}>
+                    <Animated.View key={visit._id} entering={FadeInDown.duration(350)} layout={Layout.springify()} style={styles.historyCard}>
                         <View style={styles.historyIcon}><Ionicons name="medical-outline" size={19} color={COLORS.primary} /></View>
                         <View style={styles.historyInfo}>
                             <Text style={styles.historyDepartment}>{visit.department}</Text>
@@ -101,7 +101,7 @@ const MyQueueScreen = () => {
                         <View style={[styles.historyStatus, visit.status === 'completed' ? styles.completedBg : styles.cancelledBg]}>
                             <Text style={[styles.historyStatusText, visit.status === 'completed' ? styles.completedText : styles.cancelledText]}>{visit.status === 'completed' ? 'Completed' : visit.status === 'cancelled' ? 'Cancelled' : visit.status.replace('_', ' ')}</Text>
                         </View>
-                    </View>
+                    </Animated.View>
                 )) : <Text style={styles.noHistory}>Your completed and cancelled visits will show here.</Text>}
             </ScrollView>
         </SafeAreaView>
