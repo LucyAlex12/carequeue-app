@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import { ActivityIndicator, Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,6 +9,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useHospitalStore } from '@/store/useHospitalStore';
 
 const HospitalSettingsScreen = () => {
+    const isFocused = useIsFocused();
     const { user, signOut } = useAuthStore();
     const hospitalId = typeof user?.hospitalId === 'string' ? user.hospitalId : user?.hospitalId?._id || '';
     const { selectedHospital, isLoading, isSavingSettings, fetchHospitalDetails, updateHospitalSettings } = useHospitalStore();
@@ -38,10 +40,10 @@ const HospitalSettingsScreen = () => {
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <View style={styles.content}>
-                <Animated.View entering={FadeInDown.duration(400)} style={styles.header}>
+                <Animated.View entering={FadeInDown.duration(400)} key={isFocused ? 'settings-header-focused' : 'settings-header-blurred'} style={styles.header}>
                     <Text style={styles.eyebrow}>FACILITY CONTROL</Text><Text style={styles.title}>Hospital settings</Text><Text style={styles.subtitle}>{selectedHospital?.name || 'Manage your facility queue.'}</Text>
                 </Animated.View>
-                <Animated.View entering={FadeInDown.delay(90).duration(420)} style={styles.settingCard}>
+                <Animated.View entering={FadeInDown.delay(90).duration(420)} key={isFocused ? 'settings-card-focused' : 'settings-card-blurred'} style={styles.settingCard}>
                     <View style={styles.settingIcon}><Ionicons name="people-outline" size={21} color={COLORS.primary} /></View>
                     <View style={styles.settingCopy}><Text style={styles.settingTitle}>Accepting new patients</Text><Text style={styles.settingSub}>Control whether patients can join your digital queue.</Text></View>
                     <Switch value={accepting} onValueChange={setAccepting} trackColor={{ false: '#D5DEE2', true: '#9BDCCB' }} thumbColor={accepting ? '#168452' : '#FFFFFF'} />
