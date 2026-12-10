@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -47,6 +47,8 @@ const HospitalDetailsScreen = () => {
                 <Pressable onPress={() => router.back()} style={styles.backLink}><Ionicons name="arrow-back" size={19} color={COLORS.textPrimary} /><Text style={styles.backLinkText}>Back to hospitals</Text></Pressable>
 
                 <Animated.View key={`hospital-hero-${focusKey}`} entering={FadeInDown.duration(650).springify()} layout={Layout.springify()} style={styles.hero}>
+                    <ImageBackground source={{ uri: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=85' }} style={styles.heroPhoto} imageStyle={styles.heroPhotoRadius}>
+                        <View style={styles.heroPhotoShade} />
                     <View style={styles.heroIcon}><Ionicons name="business" size={30} color="#FFFFFF" /></View>
                     <View style={styles.openTag}><View style={[styles.openDot, !hospital.isAcceptingPatients && styles.closedDot]} /><Text style={[styles.openText, !hospital.isAcceptingPatients && styles.closedText]}>{hospital.isAcceptingPatients ? 'ACCEPTING PATIENTS' : 'NOT ACCEPTING'}</Text></View>
                     <Text style={styles.hospitalName}>{hospital.name}</Text>
@@ -58,6 +60,7 @@ const HospitalDetailsScreen = () => {
                         <View style={styles.heroDivider} />
                         <View style={styles.heroStat}><Text style={styles.heroStatValue}>{hospital.distanceKm == null ? '—' : hospital.distanceKm.toFixed(1)}<Text style={styles.heroStatUnit}>{hospital.distanceKm == null ? '' : ' km'}</Text></Text><Text style={styles.heroStatLabel}>Distance</Text></View>
                     </View>
+                    </ImageBackground>
                 </Animated.View>
 
                 <Animated.View key={`hospital-queue-${focusKey}`} entering={FadeInDown.delay(160).duration(650).springify()} layout={Layout.springify()} style={styles.queueSection}>
@@ -105,7 +108,10 @@ const styles = StyleSheet.create({
     content: { padding: SPACING.md, paddingBottom: 36 },
     backLink: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, marginBottom: 13 },
     backLinkText: { color: COLORS.textPrimary, fontSize: 12, fontWeight: '700' },
-    hero: { backgroundColor: '#163E4B', borderRadius: 23, padding: 20, overflow: 'hidden' },
+    hero: { backgroundColor: '#163E4B', borderRadius: 23, overflow: 'hidden' },
+    heroPhoto: { padding: 20, minHeight: 235, justifyContent: 'flex-end' },
+    heroPhotoRadius: { borderRadius: 23 },
+    heroPhotoShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0A2D3BBF' },
     heroIcon: { width: 55, height: 55, borderRadius: 17, backgroundColor: '#FFFFFF20', alignItems: 'center', justifyContent: 'center', marginBottom: 15 },
     openTag: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, backgroundColor: '#FFFFFF18', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 6, position: 'absolute', top: 23, right: 18 },
     openDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: '#70E0B4' },
