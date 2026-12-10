@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
-import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -41,8 +41,12 @@ const HospitalSettingsScreen = () => {
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <View style={styles.content}>
-                <Animated.View entering={FadeInDown.duration(400)} key={`settings-header-${focusKey}`} style={styles.header}>
-                    <Text style={styles.eyebrow}>FACILITY CONTROL</Text><Text style={styles.title}>Hospital settings</Text><Text style={styles.subtitle}>{selectedHospital?.name || 'Manage your facility queue.'}</Text>
+                <Animated.View entering={FadeInDown.duration(520).springify()} key={`settings-header-${focusKey}`} style={styles.settingsBanner}>
+                    <ImageBackground source={{ uri: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=85' }} style={styles.settingsBannerImage} imageStyle={styles.settingsBannerRadius}>
+                        <View style={styles.settingsBannerShade} />
+                        <Text style={styles.settingsBannerTitle}>Hospital settings</Text>
+                        <Text style={styles.settingsBannerSub}>{selectedHospital?.name || 'Manage your facility.'}</Text>
+                    </ImageBackground>
                 </Animated.View>
                 <Animated.View entering={FadeInDown.delay(90).duration(420)} key={`settings-card-${focusKey}`} style={styles.settingCard}>
                     <View style={styles.settingIcon}><Ionicons name="people-outline" size={21} color={COLORS.primary} /></View>
@@ -78,10 +82,10 @@ export default HospitalSettingsScreen;
 const styles = StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: COLORS.background },
     content: { flex: 1, padding: SPACING.md },
-    header: { marginBottom: 20 },
-    eyebrow: { color: COLORS.primary, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
-    title: { color: COLORS.textPrimary, fontSize: 27, fontWeight: '900', letterSpacing: -0.7, marginTop: 5 },
-    subtitle: { color: COLORS.textSecondary, fontSize: 11, marginTop: 5 },
+    settingsBanner: { borderRadius: 20, overflow: 'hidden', marginBottom: 17 },\n    settingsBannerImage: { height: 132, justifyContent: 'flex-end', padding: 16 },\n    settingsBannerRadius: { borderRadius: 20 },\n    settingsBannerShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#092A3A99' },\n    settingsBannerTitle: { color: '#FFFFFF', fontSize: 21, fontWeight: '900' },\n    settingsBannerSub: { color: '#E7F2F6', fontSize: 10, marginTop: 5 },
+
+
+
     settingCard: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: 18, padding: 17, marginBottom: 13 },
     settingIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: COLORS.primaryTint, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
     settingCopy: { marginBottom: 11 },
