@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import Animated, { FadeInDown, Layout } from 'react-native-reanimated';
 import { COLORS, RADIUS, SPACING } from '@/constants/theme';
 import { useHospitalStore } from '@/store/useHospitalStore';
 import { useQueueStore } from '@/store/useQueueStore';
 import type { QueueUrgency } from '@/types';
 
 const HospitalDetailsScreen = () => {
+    const [focusKey, setFocusKey] = useState(0);
+    useFocusEffect(useCallback(() => { setFocusKey((value) => value + 1); }, []));
     const { id } = useLocalSearchParams<{ id: string }>();
     const { selectedHospital, isLoading, fetchHospitalDetails } = useHospitalStore();
     const { joinQueue, isSubmitting, activePass } = useQueueStore();
@@ -44,7 +46,7 @@ const HospitalDetailsScreen = () => {
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                 <Pressable onPress={() => router.back()} style={styles.backLink}><Ionicons name="arrow-back" size={19} color={COLORS.textPrimary} /><Text style={styles.backLinkText}>Back to hospitals</Text></Pressable>
 
-                <Animated.View entering={FadeInDown.duration(420)} style={styles.hero}>
+                <Animated.View key={`hospital-hero-${focusKey}`} entering={FadeInDown.duration(650).springify()} layout={Layout.springify()} style={styles.hero}>
                     <View style={styles.heroIcon}><Ionicons name="business" size={30} color="#FFFFFF" /></View>
                     <View style={styles.openTag}><View style={[styles.openDot, !hospital.isAcceptingPatients && styles.closedDot]} /><Text style={[styles.openText, !hospital.isAcceptingPatients && styles.closedText]}>{hospital.isAcceptingPatients ? 'ACCEPTING PATIENTS' : 'NOT ACCEPTING'}</Text></View>
                     <Text style={styles.hospitalName}>{hospital.name}</Text>
@@ -58,17 +60,17 @@ const HospitalDetailsScreen = () => {
                     </View>
                 </Animated.View>
 
-                <Animated.View entering={FadeInDown.delay(100).duration(430)} style={styles.queueSection}>
+                <Animated.View key={`hospital-queue-${focusKey}`} entering={FadeInDown.delay(160).duration(650).springify()} layout={Layout.springify()} style={styles.queueSection}>
                     <View style={styles.sectionHeading}><View><Text style={styles.sectionTitle}>Department queues</Text><Text style={styles.sectionSub}>Choose where you need to be seen.</Text></View><View style={[styles.congestionTag, { backgroundColor: congestion.bg }]}><Text style={[styles.congestionText, { color: congestion.color }]}>{congestion.label}</Text></View></View>
                     {hospital.departmentQueues?.length ? hospital.departmentQueues.map((item) => {
                         const selected = department === item.department;
-                        return <Pressable key={item.department} onPress={() => setDepartment(item.department)} style={[styles.departmentCard, selected && styles.departmentSelected]}>
+                        return <Pressable key={item.department} onPress={() => setDepartment(item.department)} style={({ pressed }) => [styles.departmentCard, selected && styles.departmentSelected, pressed && styles.departmentPressed]}>
                             <View style={[styles.radio, selected && styles.radioSelected]}>{selected && <View style={styles.radioInner} />}</View>
                             <View style={styles.departmentInfo}><Text style={styles.departmentName}>{item.department}</Text><Text style={styles.departmentMeta}>{item.waitingCount} people waiting · about {item.estimatedWaitMins} min</Text></View>
                             <Ionicons name="people-outline" size={19} color={selected ? COLORS.primary : COLORS.textSecondary} />
                         </Pressable>;
                     }) : hospital.departments?.map((name) => (
-                        <Pressable key={name} onPress={() => setDepartment(name)} style={[styles.departmentCard, department === name && styles.departmentSelected]}>
+                        <Pressable key={name} onPress={() => setDepartment(name)} style={({ pressed }) => [styles.departmentCard, department === name && styles.departmentSelected, pressed && styles.departmentPressed]}>
                             <View style={[styles.radio, department === name && styles.radioSelected]}>{department === name && <View style={styles.radioInner} />}</View>
                             <View style={styles.departmentInfo}><Text style={styles.departmentName}>{name}</Text><Text style={styles.departmentMeta}>Queue estimate available after selection</Text></View>
                         </Pressable>
@@ -126,6 +128,7 @@ const styles = StyleSheet.create({
     congestionTag: { borderRadius: 99, paddingHorizontal: 9, paddingVertical: 6 },
     congestionText: { fontSize: 9, fontWeight: '800' },
     departmentCard: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: COLORS.border, borderRadius: 13, padding: 12, marginBottom: 8 },
+    departmentPressed: { transform: [{ scale: 0.985 }], opacity: 0.88 },
     departmentSelected: { borderColor: COLORS.primary, backgroundColor: '#EFF8FE' },
     radio: { width: 18, height: 18, borderRadius: 10, borderWidth: 1.5, borderColor: '#A8B7BE', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
     radioSelected: { borderColor: COLORS.primary },
