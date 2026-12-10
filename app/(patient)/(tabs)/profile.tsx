@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +8,7 @@ import { COLORS, RADIUS, SPACING } from '@/constants/theme';
 import { useAuthStore } from '@/store/useAuthStore';
 
 const ProfileScreen = () => {
+    const isFocused = useIsFocused();
     const { user, signOut, updateMedicalId, isSubmitting } = useAuthStore();
     const [bloodGroup, setBloodGroup] = useState(user?.medicalInfo?.bloodGroup || '');
     const [allergies, setAllergies] = useState(user?.medicalInfo?.allergies || '');
@@ -32,13 +34,13 @@ const ProfileScreen = () => {
     return (
         <SafeAreaView style={styles.safeArea} edges={['top']}>
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-                <Animated.View entering={FadeInDown.duration(420)} style={styles.header}>
+                <Animated.View entering={FadeInDown.duration(420)} key={isFocused ? 'profile-header-focused' : 'profile-header-blurred'} style={styles.header}>
                     <Text style={styles.eyebrow}>YOUR ACCOUNT</Text>
                     <Text style={styles.title}>Profile</Text>
                     <Text style={styles.subtitle}>Your details and emergency information.</Text>
                 </Animated.View>
 
-                <Animated.View entering={FadeInDown.delay(80).duration(450)} style={styles.identityCard}>
+                <Animated.View entering={FadeInDown.delay(80).duration(450)} key={isFocused ? 'profile-identity-focused' : 'profile-identity-blurred'} style={styles.identityCard}>
                     <View style={styles.avatar}><Text style={styles.avatarText}>{initial}</Text></View>
                     <View style={styles.identityInfo}>
                         <Text style={styles.name}>{user?.fullName || 'CareQueue patient'}</Text>
