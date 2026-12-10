@@ -17,6 +17,7 @@ import Animated, {
     withRepeat,
     withSequence,
     withTiming,
+    FadeInDown,
 } from 'react-native-reanimated';
 import { COLORS, SPACING } from '@/constants/theme';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -238,10 +239,10 @@ const NearbyHospitalsHome = () => {
                         <Text style={styles.emptyText}>Checking available facilities around you.</Text>
                     </View>
                 ) : hospitals.length > 0 ? (
-                    hospitals.map((hospital: HospitalWithWait) => (
+                    hospitals.map((hospital: HospitalWithWait, index: number) => (
+                        <Animated.View key={hospital._id} entering={FadeInDown.delay(Math.min(index * 55, 330)).duration(420)}>
                         <Pressable
-                            key={hospital._id}
-                            style={styles.hospitalCard}
+                            style={({ pressed }) => [styles.hospitalCard, pressed && styles.hospitalPressed]}
                             onPress={() => router.push(`/(patient)/hospital/${hospital._id}`)}
                         >
                             <View style={styles.hospitalIcon}>
@@ -255,6 +256,7 @@ const NearbyHospitalsHome = () => {
                             </View>
                             <Ionicons name="chevron-forward" size={18} color={COLORS.textSecondary} />
                         </Pressable>
+                        </Animated.View>
                     ))
                 ) : (
                     <View style={styles.emptyState}>
@@ -344,6 +346,7 @@ const styles = StyleSheet.create({
     emptyIcon: { width: 47, height: 47, borderRadius: 15, backgroundColor: '#E5F2F0', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
     emptyTitle: { color: '#24454C', fontSize: 14, fontWeight: '800', marginBottom: 5 },
     emptyText: { color: '#849398', fontSize: 11, lineHeight: 17, textAlign: 'center', maxWidth: 240 },
+    hospitalPressed: { transform: [{ scale: 0.985 }], opacity: 0.86 },
     hospitalCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', padding: 14, borderRadius: 16, marginBottom: 9, borderWidth: 1, borderColor: '#E7EEEE' },
     hospitalIcon: { width: 43, height: 43, borderRadius: 13, backgroundColor: '#E8F5FD', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
     hospitalInfo: { flex: 1 },
