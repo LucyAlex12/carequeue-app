@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,6 +19,7 @@ function LiveIndicator() {
 }
 
 const MyQueueScreen = () => {
+    const isFocused = useIsFocused();
     const { activePass, pastVisits, isLoading, isSubmitting, fetchMyActivePass, fetchMyHistory, cancelMyPass } = useQueueStore();
 
     const refresh = useCallback(async () => {
@@ -45,7 +47,7 @@ const MyQueueScreen = () => {
                 </View>
 
                 {activePass ? (
-                    <Animated.View entering={FadeInDown.duration(480).springify()} layout={Layout.springify()} style={styles.passCard}>
+                    <Animated.View entering={FadeInDown.duration(480).springify()} layout={Layout.springify()} key={isFocused ? 'queue-pass-focused' : 'queue-pass-blurred'} style={styles.passCard}>
                         <View style={styles.passTop}>
                             <View style={styles.liveLabel}><LiveIndicator /><Text style={styles.liveText}>LIVE QUEUE PASS</Text></View>
                             <View style={[styles.statusPill, activePass.status === 'in_progress' && styles.calledPill]}>
@@ -79,7 +81,7 @@ const MyQueueScreen = () => {
                         )}
                     </Animated.View>
                 ) : (
-                    <Animated.View entering={FadeInUp.duration(420)} style={styles.emptyCard}>
+                    <Animated.View entering={FadeInUp.duration(420)} key={isFocused ? 'queue-empty-focused' : 'queue-empty-blurred'} style={styles.emptyCard}>
                         <View style={styles.emptyIcon}><Ionicons name="ticket-outline" size={30} color={COLORS.primary} /></View>
                         <Text style={styles.emptyTitle}>No active queue pass</Text>
                         <Text style={styles.emptyText}>When you join a hospital queue, your ticket and live waiting time will appear here.</Text>
@@ -87,7 +89,7 @@ const MyQueueScreen = () => {
                     </Animated.View>
                 )}
 
-                <Animated.View entering={FadeInDown.delay(120).duration(420)} style={styles.historyHeader}>
+                <Animated.View entering={FadeInDown.delay(120).duration(420)} key={isFocused ? 'history-focused' : 'history-blurred'} style={styles.historyHeader}>
                     <View><Text style={styles.sectionTitle}>Recent visits</Text><Text style={styles.sectionSub}>Your previous queue bookings</Text></View>
                     <Ionicons name="time-outline" size={21} color={COLORS.textSecondary} />
                 </Animated.View>
