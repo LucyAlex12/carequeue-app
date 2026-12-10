@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInDown, Layout } from 'react-native-reanimated';
@@ -48,6 +48,13 @@ const FrontDeskScreen = () => {
                 <Animated.View key={`staff-header-${focusKey}`} entering={FadeInDown.duration(650).springify()} style={styles.header}>
                     <View><Text style={styles.eyebrow}>FRONT DESK</Text><Text style={styles.title}>Live queue</Text><Text style={styles.hospital}>{hospitalName}</Text></View>
                     <View style={styles.livePill}><View style={styles.liveDot} /><Text style={styles.liveText}>LIVE</Text></View>
+                </Animated.View>
+
+                <Animated.View entering={FadeInDown.delay(70).duration(600).springify()} style={styles.staffBanner}>
+                    <ImageBackground source={{ uri: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=85' }} style={styles.staffBannerImage} imageStyle={styles.staffBannerRadius}>
+                        <View style={styles.staffBannerShade} />
+                        <View style={styles.staffBannerCopy}><Text style={styles.staffBannerEyebrow}>YOUR TEAM, IN SYNC</Text><Text style={styles.staffBannerTitle}>Every patient.{"\n"}Every moment.</Text><Text style={styles.staffBannerSub}>Keep care moving smoothly.</Text></View>
+                    </ImageBackground>
                 </Animated.View>
 
                 <Animated.View key={`staff-stats-${focusKey}`} entering={FadeInDown.delay(100).duration(650).springify()} layout={Layout.springify()} style={styles.statsGrid}>
@@ -110,6 +117,14 @@ const styles = StyleSheet.create({
     livePill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#E6F7EF', borderRadius: 99, paddingHorizontal: 11, paddingVertical: 7 },
     liveDot: { width: 7, height: 7, borderRadius: 5, backgroundColor: '#168452' },
     liveText: { color: '#168452', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+    staffBanner: { borderRadius: 19, overflow: 'hidden', marginBottom: 17 },
+    staffBannerImage: { height: 145, justifyContent: 'flex-end', padding: 15 },
+    staffBannerRadius: { borderRadius: 19 },
+    staffBannerShade: { ...StyleSheet.absoluteFillObject, backgroundColor: '#0A2D3B99' },
+    staffBannerCopy: { maxWidth: '78%' },
+    staffBannerEyebrow: { color: '#BCEBE4', fontSize: 8, fontWeight: '900', letterSpacing: 1.4, marginBottom: 7 },
+    staffBannerTitle: { color: '#FFFFFF', fontSize: 22, lineHeight: 24, fontWeight: '900' },
+    staffBannerSub: { color: '#E1EEF0', fontSize: 10, marginTop: 5 },
     statsGrid: { flexDirection: 'row', gap: 9 },
     statCard: { flex: 1, backgroundColor: COLORS.surface, borderRadius: 16, borderWidth: 1, borderColor: COLORS.border, padding: 12 },
     statIcon: { width: 33, height: 33, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginBottom: 9 },
